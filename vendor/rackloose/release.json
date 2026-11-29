@@ -1,10 +1,10 @@
 {
   "name": "rackloose",
-  "version": "2.19.2",
-  "tag": "v2.19.2",
-  "commit": "ae70e81ac254499afdca8d52e8b409b2d17448ff",
+  "version": "2.20.0",
+  "tag": "v2.20.0",
+  "commit": "2d209f2eddef73f0ebe642f3c53bc6b4b7e769bf",
   "repository": "https://github.com/michaelzick/rackloose",
-  "archive": "rackloose-2.19.2.tgz",
-  "sha256": "a64a5dc22e0b82e343749651a8eed86dc8c27454209433bf02cb0ba419f86783",
-  "bytes": 617296
+  "archive": "rackloose-2.20.0.tgz",
+  "sha256": "112c1affc805ebb23842e9b57d66454bbba6296a0020eb2224f7a366cc756abb",
+  "bytes": 623351
 }
