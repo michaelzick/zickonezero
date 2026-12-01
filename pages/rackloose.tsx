@@ -6,7 +6,11 @@ import { breadcrumbJsonLd, softwareApplicationJsonLd } from '../src/lib/seo';
 const TITLE = 'Rackloose: Modular Synth in the Browser';
 const DESCRIPTION = RACKLOOSE_CASE_STUDY.intro.summary;
 const PATH = '/rackloose/';
-const OG_IMAGE = RACKLOOSE_CASE_STUDY.intro.image;
+// rackloose.com's own share card, copied from the rackloose repo's public/rackloose-card.png.
+const OG_IMAGE = {
+  src: '/img/og/rackloose-card.png',
+  alt: 'The Rackloose wordmark and “Small studio. Endless possibilities.” beside the studio window, with SONATA’s open grand above SERENADE’s string orchestra',
+};
 
 const RackloosePage = () => (
   <>
@@ -17,8 +21,8 @@ const RackloosePage = () => (
       type='article'
       ogImage={OG_IMAGE.src}
       ogImageAlt={OG_IMAGE.alt}
-      ogImageWidth={3456}
-      ogImageHeight={1934}
+      ogImageWidth={1200}
+      ogImageHeight={630}
       jsonLd={[
         softwareApplicationJsonLd({
           name: 'Rackloose',

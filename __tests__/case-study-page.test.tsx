@@ -24,7 +24,7 @@ const STUDIES = [
     dataFile: 'src/components/rackloose/caseStudyData.tsx',
     heroLinks: ['Web App'],
     screensLink: 'www.rackloose.com',
-    screensNav: ['Front', 'Patching', 'Instruments', 'Drums', 'Recording', 'Effects', 'Presets', 'Phone', 'Out There'],
+    screensNav: ['Front', 'Patching', 'Instruments', 'Acoustic', 'Drums', 'Recording', 'Effects', 'Presets', 'Phone', 'Out There'],
   },
 ] as const;
 
