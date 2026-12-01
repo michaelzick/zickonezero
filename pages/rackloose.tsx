@@ -9,7 +9,7 @@ const PATH = '/rackloose/';
 // rackloose.com's own share card, copied from the rackloose repo's public/rackloose-card.png.
 const OG_IMAGE = {
   src: '/img/og/rackloose-card.png',
-  alt: 'Rackloose, modular synthesizer: Small studio. Endless possibilities. Beside it, the studio window with SONATA’s open grand above SERENADE’s string orchestra.',
+  alt: 'The Rackloose wordmark and “Small studio. Endless possibilities.” beside the studio window, with SONATA’s open grand above SERENADE’s string orchestra',
 };
 
 const RackloosePage = () => (

@@ -53,17 +53,17 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     },
     {
       title: 'The Challenge',
-      description: 'Modular synths are famously hard to get into. You get a blank rack, a pile of cables, and silence until you work out what goes where, and the browser adds its own rules: audio can’t start until you click, and the whole thing has to work on a phone. Then I set a harder bar: a piano and a string orchestra that sound real, with no samples. Every felt hammer, stiff string, soundboard, and bow stroke is physics computed live in a browser tab, sharing the processor with the rest of the rack. Real instruments are uneven, the reference recordings disagree with each other, and the ear knows a fake piano at once: the first one was scrapped a day after it was built.',
+      description: 'Modular synths are famously hard to get into. You get a blank rack, a pile of cables, and silence until you work out what goes where. The browser won’t make a sound until you click, and the whole thing has to work on a phone. Then I made it harder: a piano and a string orchestra that sound real, with no samples. Every hammer strike and bow stroke is physics, worked out live in the same tab as the rest of the rack. Real instruments are uneven, and the reference recordings don’t agree with each other. Ears catch a fake piano right away, too. My first one lasted a day.',
       image: CONCERT
     },
     {
       title: 'The Solution',
-      description: 'Start with sound. The rack opens on a full patch, and 34 factory presets in eight styles, from Trap and House to Reggae, Synthwave, Industrial, a concert piano, and a string orchestra, are one click away. Each one is a starting point you can pull apart. When you get curious, flip the rack and every cable is right there.',
+      description: 'Start with sound. The rack opens on a full patch, and 34 factory presets cover everything from Trap and House to Reggae, Synthwave, Industrial, a concert piano, and a string orchestra. Each one is a starting point you can pull apart. When you get curious, flip the rack and every cable is right there.',
       image: screen('rackloose-presets.webp', 'Rackloose Presets panel with factory presets grouped by style above the rack')
     },
     {
       title: 'My Roles',
-      description: 'I designed every device and the rack that holds them, built the sound engine and its Rust DSP, composed the factory presets, and wrote the user guide. Then I shipped it three ways: as its own site with analytics, inside Mike OS, and as a versioned component other sites install.',
+      description: 'I designed every device and the rack that holds them, built the sound engine and its Rust DSP, composed and arranged the factory presets, and wrote the user guide. Then I shipped it three ways: as its own site with analytics, inside Mike OS, and as a versioned component other sites install.',
       image: screen('rackloose-guide.webp', 'Rackloose user guide open over the rack')
     }
   ],
@@ -138,14 +138,14 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
       bullets: [
         'Allowed one cable per jack, with numbered spares on every output, so one signal can feed several inputs without stacked plugs.',
         'Lit up only the free jacks that fit while you drag, with a line of text that says what to do next. Escape cancels.',
-        'Kept 50 steps of Undo and added Revert to the saved patch, so an experiment never costs you the patch.'
+        'Kept 50 steps of Undo and added Revert, which returns to the last saved patch, so trying something never costs you what you had.'
       ],
       images: [screen('rackloose-patching.webp', 'A cable mid-drag on the Rackloose rear panel, with only the free compatible jacks highlighted')]
     },
     {
       title: 'The Sound Engine',
       bullets: [
-        'Built the rack on Web Audio. Seventeen devices also have an Analog engine written in Rust, compiled to WebAssembly, and run in AudioWorklets: ladder filters and modeled drums at 2× oversampling, and seven keyboard instruments, from electric pianos and an organ to SONATA and SERENADE.',
+        'Built the rack on Web Audio. Seventeen devices also have an Analog engine, written in Rust and compiled to WebAssembly, that runs in an AudioWorklet. That covers the ladder filters and modeled drums, oversampled 2×, and seven instruments you play from the keys, from electric pianos and an organ to SONATA and SERENADE.',
         'Level-matched every Analog engine to its Digital version, with Digital as the fallback wherever WebAssembly can’t run.',
         'Made Export WAV render the patch offline through the same graph, so the file sounds like what you heard. Browser audio tests and Rust DSP tests keep it that way.'
       ],
@@ -154,10 +154,10 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     {
       title: 'Modeling a Piano and an Orchestra',
       bullets: [
-        'Built SONATA from a piano’s physics, with no samples: felt hammers, stiff strings that stretch the tuning, paired strings that beat and decay twice, a soundboard of a few hundred modes heard by two microphones, dampers, sympathetic strings, and three pedals. The grand is fitted to recordings of a Yamaha C5 and checked against a Steinway B, and the upright is fitted to a Kawai.',
-        'Built SERENADE the same way, player by player: a bow whose friction keeps the string singing, the left hand’s vibrato, the string’s twist, the hiss of the hair, and the instrument’s body. Its numbers come from recordings of real players at the University of Iowa and the Philharmonia, and a section of up to sixteen spreads its tuning and timing the way recorded sections do.',
-        'Measured each change against the recordings, note by note across the keyboard and from soft to loud, then judged it in before-and-after listening rounds. Where the references disagreed, the ear decided.',
-        'Ran both on both engines. SERENADE’s Rust and JavaScript engines agree bit for bit, and SONATA’s Digital engine plays a chord within 0.3 dB of its Analog one.'
+        'Built SONATA from a piano’s physics, with no samples. Felt hammers strike stiff strings that stretch the tuning, paired strings beat against each other and fade fast, then slow, and a soundboard rings through two microphones, along with dampers, sympathetic strings, and three pedals. The grand is fitted to recordings of a Yamaha C5 and checked against a Steinway B, and the upright is fitted to a Kawai.',
+        'Built SERENADE the same way, one player at a time. The bow’s friction keeps the string singing, the left hand adds vibrato, and the string’s twist, the hiss of the bow hair, and the wooden body all color the tone. Its numbers come from recordings of real players at the University of Iowa and the Philharmonia, and a section of up to sixteen spreads its tuning and timing the way recorded sections do.',
+        'Measured each change against the recordings, note by note across the keyboard and from soft to loud, then judged it in before-and-after listening rounds. Where the references disagreed, I went with what sounded right.',
+        'Gave both a Digital and an Analog engine. SERENADE’s two agree bit for bit, and SONATA’s Digital engine plays a chord within 0.3 dB of its Analog one.'
       ],
       images: [SONATA, SERENADE]
     },
@@ -167,7 +167,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         'Packaged the rack as a React component with props for keyboard focus, pausing audio, and its own save slot, and made it dispose of every audio node when it unmounts.',
         'Shipped each version as an immutable release archive with a checksum, so host sites install exactly the build they tested.',
         'Kept the backend, accounts, API keys, and analytics out of the component. Patches autosave in the browser and export as files.',
-        'Measured the standalone site with GA4 and Mixpanel, each rack event sent to both, with session replay that hides patch and preset names, and nothing loaded on the sites that embed the rack.'
+        'Measured the standalone site with GA4 and Mixpanel, sending each rack event to both. Session replay hides patch and preset names, and none of it loads on the sites that embed the rack.'
       ],
       images: [MIKE_OS, CLUB]
     }
@@ -182,7 +182,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     </>,
     <>Running inside {mikeOsLink('rackloose_case_study_outcome', 'Rackloose Product Story')}, where it opens like any other desktop app.</>,
     'Booked for a regular gig in a basement bar somewhere on this site. You’ll have to find it.',
-    'Plays a modeled concert grand and a full string orchestra live in a browser tab.',
+    'Plays a modeled grand piano and a full string orchestra live in a browser tab.',
     'Measured on rackloose.com, from first preset to exported WAV.',
     '45 releases and over 210 commits since October 2026.'
   ],
@@ -209,14 +209,14 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         title: 'Patching',
         copy: 'Flip the rack to patch. Cables are colored by signal, each jack takes one cable, and a drag lights up only the jacks that fit.',
         images: [
-          screen('rackloose-rear.webp', 'Rackloose rear panel for the Bone Orchard preset, with DICTATOR’s pitch and gate cables running to MONARCH and MONARCH’s audio through RUST and CONSOLE'),
+          screen('rackloose-rear.webp', 'Rackloose rear panel for the Bone Orchard preset, with DICTATOR cabled into MONARCH and MONARCH’s audio running through RUST and CONSOLE'),
           screen('rackloose-patching.webp', 'A cable mid-drag on the rear panel with compatible jacks highlighted')
         ]
       },
       {
         id: 'screens-instruments',
         title: 'Instruments',
-        copy: 'MONARCH is a three-oscillator mono synth, AURORA an eight-voice poly, ORACLE a five-voice poly, and PRISM a six-operator FM synth. The three polys can turn one key into a whole chord, and all four switch between a Digital engine and an Analog one.',
+        copy: 'MONARCH is a three-oscillator monosynth, AURORA an eight-voice polysynth, ORACLE a five-voice polysynth, and PRISM a six-operator FM synth. AURORA, ORACLE, and PRISM can each turn one key into a whole chord, and all four switch between a Digital and an Analog engine.',
         images: [
           screen('rackloose-monarch.webp', 'MONARCH vintage monosynth'),
           screen('rackloose-aurora.webp', 'AURORA eight-voice polysynth'),
@@ -228,11 +228,11 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         id: 'screens-acoustic',
         title: 'Piano and Strings',
         navLabel: 'Acoustic',
-        copy: 'SONATA is a modeled grand or upright, with felt hammers, a soundboard, sympathetic strings, and three pedals that DICTATOR records on lanes of their own. SERENADE is a modeled string orchestra, one player or up to sixteen a section, with ten techniques, connected bowing, and a stage you seat. Moonlight Adagio and Felt Gymnopédie play the piano, Canon in D and Bach’s Air in D play the strings, and Lift plays them together.',
+        copy: 'SONATA is a modeled grand or upright, with felt hammers, a soundboard, sympathetic strings, and three pedals that DICTATOR records on lanes of their own. SERENADE is a modeled string orchestra with ten techniques, from smooth bowing to pizzicato. Each section can be one player or sixteen, in American or European seating. Try Moonlight Adagio or Felt Gymnopédie for the piano, Canon in D or Bach’s Air in D for the strings, and Lift for both.',
         images: [
-          screen('rackloose-sonata-upright.webp', 'SONATA set to the upright, its walnut case and lid closed, playing Felt Gymnopédie'),
+          screen('rackloose-sonata-upright.webp', 'SONATA set to the upright, with its walnut case and the lid closed, playing Felt Gymnopédie'),
           SERENADE,
-          screen('rackloose-sustain-lane.webp', 'DICTATOR’s piano roll for Moonlight Adagio, the triplets over the bass line, with the sustain pedal lane below lifting as the harmony changes'),
+          screen('rackloose-sustain-lane.webp', 'DICTATOR’s piano roll for Moonlight Adagio, with triplets over a bass line and the sustain pedal lane below lifting at each chord change'),
           screen('rackloose-strings-rear.webp', 'Rackloose rear panel playing Canon in D, with each DICTATOR clip’s pitch and gate cables running into a SERENADE section')
         ]
       },
@@ -252,7 +252,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         id: 'screens-recording',
         title: 'Recording and Mixing',
         navLabel: 'Recording',
-        copy: 'DICTATOR records what you play into a looping MIDI clip, with a piano roll for fixing notes and .mid files in and out. SUM mixes eight channels, each named after the instrument feeding it, and VALVE and MAIN finish the mix.',
+        copy: 'DICTATOR records what you play into a looping MIDI clip, with a piano roll for fixing notes and .mid files in and out. SUM mixes eight channels, each named after the instrument feeding it, and VALVE and MAIN finish it off.',
         images: [
           screen('rackloose-piano-roll.webp', 'DICTATOR piano roll editing a four-bar clip that plays MONARCH'),
           screen('rackloose-valve.webp', 'SUM mixer above the VALVE tube limiter and the MAIN output')
@@ -273,7 +273,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         id: 'screens-presets',
         title: 'Presets and Devices',
         navLabel: 'Presets',
-        copy: 'Thirty-four factory presets in eight styles, plus a Miscellaneous shelf and your own, saved in the browser or exported as files. Add device opens the full catalog of sequencers, synths, drum machines, and effects.',
+        copy: 'Thirty-four factory presets in eight styles and a Miscellaneous shelf, plus your own, saved in the browser or exported as files. Add device opens the full catalog of sequencers, instruments, drum machines, and effects.',
         images: [
           screen('rackloose-presets.webp', 'Rackloose Presets panel'),
           screen('rackloose-add-device.webp', 'Rackloose Add device catalog')
