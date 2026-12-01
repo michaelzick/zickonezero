@@ -8,9 +8,18 @@ const MIKE_OS_URL = 'https://www.michaelzick.com/';
 const phone = (file: string, alt: string): CaseStudyImage => ({ src: `${DIR}/${file}`, alt, portrait: true });
 const screen = (file: string, alt: string): CaseStudyImage => ({ src: `${DIR}/${file}`, alt });
 
+// The site's share card at 16:9, made by scripts/render-rackloose-hero.js.
 const HERO = screen(
   'rackloose-hero.webp',
-  'Rackloose front panel playing the Bone Orchard preset, with DICTATOR’s looping MIDI clip and MONARCH above the transport and keyboard'
+  'The Rackloose wordmark and “Small studio. Endless possibilities.” beside the studio window, with SONATA’s open grand above SERENADE’s string orchestra'
+);
+
+const SONATA = screen('rackloose-sonata.webp', 'SONATA modeled acoustic piano set to the grand with its lid open, playing Moonlight Adagio');
+const SERENADE = screen('rackloose-serenade.webp', 'SERENADE modeled string orchestra on its first violins, playing Canon in D');
+// Lift's string orchestra right over its upright piano.
+const CONCERT = screen(
+  'rackloose-concert.webp',
+  'Rackloose playing the Lift preset, with SERENADE’s bow, left hand, section, and stage controls above SONATA’s upright piano'
 );
 
 const MIKE_OS = screen('rackloose-mike-os.webp', 'Rackloose open in a window on the Mike OS desktop, playing the Trap Soul preset');
@@ -30,7 +39,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
   intro: {
     status: 'Live at rackloose.com and inside Mike OS',
     summary: 'Rackloose is a live modular synth that runs in a browser tab: a rack of original instruments, drum machines, and effects you wire together with virtual cables.',
-    roles: ['Founder', 'Product strategy', 'Product engineering', 'UX design', 'Sound design', 'Analytics'],
+    roles: ['Product engineering', 'UX design', 'Sound design', 'Analytics'],
     timeline: 'October 2026 to now, solo',
     image: HERO,
     imageBackground: '#111214',
@@ -39,17 +48,17 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
   what: [
     {
       title: 'Product Summary',
-      description: 'Rackloose is a studio rack in the browser. Synths, drum machines, sequencers, a mixer, and effects stack in one column, and every one of them is an original design. Press Play All and a preset is making music before you touch a cable. It runs as its own site and as a React component other sites can drop in.',
+      description: 'Rackloose is a studio rack in the browser. Synths, a modeled piano and string orchestra, drum machines, sequencers, a mixer, and effects stack in one column, and every one of them is an original design. Press Play All and a preset is making music before you touch a cable. It runs as its own site and as a React component other sites can drop in.',
       image: screen('rackloose-front.webp', 'Rackloose front panel playing the High Dive preset, with STEP–16, SOLID, SIEVE, and LEVEL above the transport and keyboard')
     },
     {
       title: 'The Challenge',
-      description: 'Modular synths are famously hard to get into. You get a blank rack, a pile of cables, and silence until you work out what goes where. The browser adds its own rules: audio can’t start until you click, and the whole thing has to work on a phone screen too.',
-      image: screen('rackloose-add-device.webp', 'Rackloose Add device catalog with sequencers, synths, drum machines, and effects above the rack')
+      description: 'Modular synths are famously hard to get into. You get a blank rack, a pile of cables, and silence until you work out what goes where, and the browser adds its own rules: audio can’t start until you click, and the whole thing has to work on a phone. Then I set a harder bar: a piano and a string orchestra that sound real, with no samples. Every felt hammer, stiff string, soundboard, and bow stroke is physics computed live in a browser tab, sharing the processor with the rest of the rack. Real instruments are uneven, the reference recordings disagree with each other, and the ear knows a fake piano at once: the first one was scrapped a day after it was built.',
+      image: CONCERT
     },
     {
       title: 'The Solution',
-      description: 'Start with sound. The rack opens on a full patch, and 27 factory presets in seven styles, from Trap and Funk to Reggae, Synthwave, and Industrial, are one click away. Each one is a starting point you can pull apart. When you get curious, flip the rack and every cable is right there.',
+      description: 'Start with sound. The rack opens on a full patch, and 34 factory presets in eight styles, from Trap and House to Reggae, Synthwave, Industrial, a concert piano, and a string orchestra, are one click away. Each one is a starting point you can pull apart. When you get curious, flip the rack and every cable is right there.',
       image: screen('rackloose-presets.webp', 'Rackloose Presets panel with factory presets grouped by style above the rack')
     },
     {
@@ -136,11 +145,21 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     {
       title: 'The Sound Engine',
       bullets: [
-        'Built the rack on Web Audio. Ten devices also have an Analog engine: ladder filters and modeled drums written in Rust, compiled to WebAssembly, and run in AudioWorklets at 2× oversampling.',
+        'Built the rack on Web Audio. Seventeen devices also have an Analog engine written in Rust, compiled to WebAssembly, and run in AudioWorklets: ladder filters and modeled drums at 2× oversampling, and seven keyboard instruments, from electric pianos and an organ to SONATA and SERENADE.',
         'Level-matched every Analog engine to its Digital version, with Digital as the fallback wherever WebAssembly can’t run.',
         'Made Export WAV render the patch offline through the same graph, so the file sounds like what you heard. Browser audio tests and Rust DSP tests keep it that way.'
       ],
       images: [screen('rackloose-talon.webp', 'TALON harmonic compressor between FORGE’s step grid and the CONSOLE channel EQ')]
+    },
+    {
+      title: 'Modeling a Piano and an Orchestra',
+      bullets: [
+        'Built SONATA from a piano’s physics, with no samples: felt hammers, stiff strings that stretch the tuning, paired strings that beat and decay twice, a soundboard of a few hundred modes heard by two microphones, dampers, sympathetic strings, and three pedals. The grand is fitted to recordings of a Yamaha C5 and checked against a Steinway B, and the upright is fitted to a Kawai.',
+        'Built SERENADE the same way, player by player: a bow whose friction keeps the string singing, the left hand’s vibrato, the string’s twist, the hiss of the hair, and the instrument’s body. Its numbers come from recordings of real players at the University of Iowa and the Philharmonia, and a section of up to sixteen spreads its tuning and timing the way recorded sections do.',
+        'Measured each change against the recordings, note by note across the keyboard and from soft to loud, then judged it in before-and-after listening rounds. Where the references disagreed, the ear decided.',
+        'Ran both on both engines. SERENADE’s Rust and JavaScript engines agree bit for bit, and SONATA’s Digital engine plays a chord within 0.3 dB of its Analog one.'
+      ],
+      images: [SONATA, SERENADE]
     },
     {
       title: 'Shipping It as a Component',
@@ -163,13 +182,17 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     </>,
     <>Running inside {mikeOsLink('rackloose_case_study_outcome', 'Rackloose Product Story')}, where it opens like any other desktop app.</>,
     'Booked for a regular gig in a basement bar somewhere on this site. You’ll have to find it.',
+    'Plays a modeled concert grand and a full string orchestra live in a browser tab.',
     'Measured on rackloose.com, from first preset to exported WAV.',
-    '36 releases and over 190 commits since October 2026.'
+    '45 releases and over 210 commits since October 2026.'
   ],
   screens: {
     logo: { src: '/img/squares/rackloose-icon-square.webp', alt: 'Rackloose app icon' },
     link: { label: 'www.rackloose.com', href: STUDIO_URL },
-    hero: HERO,
+    hero: screen(
+      'rackloose-sonata-studio.webp',
+      'Rackloose front panel playing Moonlight Adagio, with SONATA’s open grand above the transport, the keyboard, and the pedals'
+    ),
     blocks: [
       {
         id: 'screens-front-panel',
@@ -199,6 +222,18 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
           screen('rackloose-aurora.webp', 'AURORA eight-voice polysynth'),
           screen('rackloose-oracle.webp', 'ORACLE five-voice polysynth set to a major ninth chord, with its engine switched to Analog'),
           screen('rackloose-prism.webp', 'PRISM six-operator FM synth')
+        ]
+      },
+      {
+        id: 'screens-acoustic',
+        title: 'Piano and Strings',
+        navLabel: 'Acoustic',
+        copy: 'SONATA is a modeled grand or upright, with felt hammers, a soundboard, sympathetic strings, and three pedals. SERENADE is a modeled string orchestra, one player or up to sixteen a section, with ten techniques, connected bowing, and a stage you seat. Moonlight Adagio and Felt Gymnopédie play the piano, Canon in D and Bach’s Air in D play the strings, and Lift plays them together.',
+        images: [
+          screen('rackloose-sonata-upright.webp', 'SONATA set to the upright, its walnut case and lid closed, playing Felt Gymnopédie'),
+          SERENADE,
+          CONCERT,
+          screen('rackloose-strings-rear.webp', 'Rackloose rear panel playing Canon in D, with each DICTATOR clip’s pitch and gate cables running into a SERENADE section')
         ]
       },
       {
@@ -238,7 +273,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         id: 'screens-presets',
         title: 'Presets and Devices',
         navLabel: 'Presets',
-        copy: 'Twenty-seven factory presets in seven styles, plus your own, saved in the browser or exported as files. Add device opens the full catalog of sequencers, synths, drum machines, and effects.',
+        copy: 'Thirty-four factory presets in eight styles, plus a Miscellaneous shelf and your own, saved in the browser or exported as files. Add device opens the full catalog of sequencers, synths, drum machines, and effects.',
         images: [
           screen('rackloose-presets.webp', 'Rackloose Presets panel'),
           screen('rackloose-add-device.webp', 'Rackloose Add device catalog')
@@ -248,11 +283,13 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         id: 'screens-phone',
         title: 'On a Phone',
         navLabel: 'Phone',
-        copy: 'On a phone the rack keeps every device, every cable, and the full transport, and it still plays with the ringer on silent.',
+        copy: 'On a phone the rack keeps every device, every cable, and the full transport, and it still plays with the ringer on silent. SONATA and SERENADE restack their panels for the narrow screen, with the piano’s lid and the orchestra’s section dial a thumb away.',
         images: [
           phone('rackloose-phone-front.webp', 'Rackloose on an iPhone with the front panel and keyboard'),
           phone('rackloose-phone-rear.webp', 'Rackloose rear panel with cables on an iPhone'),
-          phone('rackloose-phone-skitter.webp', 'SKITTER playing on an iPhone')
+          phone('rackloose-phone-skitter.webp', 'SKITTER playing on an iPhone'),
+          phone('rackloose-phone-sonata.webp', 'SONATA’s grand with its lid open on an iPhone, playing Moonlight Adagio'),
+          phone('rackloose-phone-serenade.webp', 'SERENADE on an iPhone, playing Canon in D with its section dial on the first violins')
         ]
       },
       {

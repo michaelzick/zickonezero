@@ -7,7 +7,7 @@ The site sorts his work into three groups: Flagship Products he designed, engine
 ## Flagship Products
 
 - [Riptyde](https://www.zickonezero.com/riptyde/): West Coast surf forecast, live on iPhone and at riptyde.app, that gives every break one score out of 10 and shows how it got there. Founder, Product Engineer, and UX Designer.
-- [Rackloose](https://www.zickonezero.com/rackloose/): Modular synth that runs in a browser tab, with original instruments, drum machines, and effects wired together with virtual cables. Founder, Product Engineer, and UX Designer.
+- [Rackloose](https://www.zickonezero.com/rackloose/): Modular synth that runs in a browser tab, with original instruments, drum machines, and effects wired together with virtual cables. Product Engineer and UX Designer.
 - [Nice Guy University](https://www.zickonezero.com/nice-guy-university/): Live course platform that turns Nice Guy recovery coaching for men into self-paced courses. Founder, Product Engineer, and UX Designer.
 - [DemoStoke](https://www.zickonezero.com/demostoke/): Two-sided gear rental marketplace. Riders find demo and rental gear nearby, and shops run their rentals in Fleet Ops, a dashboard with an embeddable booking widget. Founder, Product Engineer, and UX Designer.
 - [Antisyphon Training](https://www.zickonezero.com/antisyphon-training/): Client product, a marketplace for live, on-demand, and pay-what-you-can cybersecurity courses. Product Lead from December 2022 to April 2025, leading a team of six, with user research, UX design, and front-end development.

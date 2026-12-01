@@ -12,15 +12,19 @@
  * 1284:2778 shape the site's phone bezel holds and saved at 642x1389. The
  * club booth shot lays Bar Four out in a 2560x1433 window at 1.35x, so the
  * sign and the whole booth fit above the fixed-height deck, and saves the same
- * 3456x1934 as the studio shots. The
- * opening hero also gets the 640, 960, 1440, and 1920px copies its srcset
- * offers (see src/lib/responsiveImages.ts).
+ * 3456x1934 as the studio shots. The opening hero is the share card, made by
+ * scripts/render-rackloose-hero.js, not here.
+ *
+ * SONATA and SERENADE shots play their own factory presets; the concert shot
+ * plays Lift, where the string orchestra sits right over the upright.
  *
  * Every shot gets a fresh browser context, so no patch, preset, or setting
  * carries over. Status toasts are hidden, focus is cleared, the pointer is
  * parked in a corner (Playwright never draws a cursor), and analytics hosts
- * are blocked; Mike OS's consent prompt is declined. Audio plays into the
- * headless browser only.
+ * are blocked; the studio's and Mike OS's consent prompts are declined, and
+ * the studio's cookie-preferences footer is hidden so its window fills the
+ * frame, as it did before the footer existed. Audio plays into the headless
+ * browser only.
  *
  * Requirements (not project dependencies):
  *   - playwright + a matching chromium (`npx playwright install chromium`)
@@ -45,6 +49,9 @@ const MIKE_OS_URL = 'https://www.michaelzick.com/';
 const BAR_FOUR_URL = 'https://www.zickonezero.com/bar-four/';
 const BLOCKED_HOSTS = /googletagmanager|google-analytics|analytics\.google|mixpanel|mxpnl|cloudflareinsights/;
 const HIDE_TOASTS = '[class*=_toast_] { display: none !important; }';
+const HIDE_FOOTER = 'footer:has(> button[class*=_link_]) { display: none !important; }';
+// The rack's scrolling list: the devices sit right inside it. The app section around it carries a _rack_ class too.
+const RACK = '[class*=_rack_]:has(> article)';
 
 const DESKTOP = { viewport: { width: 1728, height: 967 }, deviceScaleFactor: 2 };
 const CLOSE_UP = { viewport: { width: 1280, height: 1700 }, deviceScaleFactor: 2.7 };
@@ -53,12 +60,8 @@ const CLUB = { viewport: { width: 2560, height: 1433 }, deviceScaleFactor: 1.35 
 const CLUB_OUT = { width: 3456, height: 1934 };
 const PHONE = { viewport: { width: 393, height: 852 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const PHONE_OUT = { width: 642, height: 1389 };
-// The widths HERO_COPY_WIDTHS in src/lib/responsiveImages.ts expects beside a hero.
-const HERO_COPY_WIDTHS = [640, 960, 1440, 1920];
 
 const SHOTS = [
-  // The opening hero: Bone Orchard playing, DICTATOR's clip across the top.
-  { name: 'rackloose-hero', preset: 'Bone Orchard', play: true, keys: true, heroCopies: true },
   // High Dive's front panel, playing, with the keys showing.
   { name: 'rackloose-front', preset: 'High Dive', play: true, keys: true },
   // The rack in its own window, as the standalone page opens it.
@@ -70,6 +73,12 @@ const SHOTS = [
   { name: 'rackloose-add-device', preset: 'High Dive', open: 'Add device' },
   { name: 'rackloose-guide', preset: 'High Dive', open: 'Open user guide' },
   { name: 'rackloose-rear-mix', preset: 'Neon Skyline', play: true, flip: true, scrollTo: 'SPACE' },
+  // Moonlight Adagio's grand, the keys out under it.
+  { name: 'rackloose-sonata-studio', preset: 'Moonlight Adagio', play: true, keys: true, scrollTo: 'SONATA' },
+  // Lift's string orchestra over its upright, the seam between them mid-rack.
+  { name: 'rackloose-concert', preset: 'Lift', play: true, seam: 'SONATA' },
+  // Canon in D from behind: the DICTATOR clips cabled into the string sections.
+  { name: 'rackloose-strings-rear', preset: 'Canon in D', play: true, flip: true, scrollTo: 'SERENADE' },
 
   // Close-ups, cropped around the devices named.
   { name: 'rackloose-voice', closeUp: ['SOLID', 'SIEVE', 'LEVEL', 'CONTOUR'], preset: 'High Dive', play: true },
@@ -88,11 +97,17 @@ const SHOTS = [
   { name: 'rackloose-rust', closeUp: ['RUST', 'CONSOLE'], preset: 'Bone Orchard', play: true },
   { name: 'rackloose-cohere', closeUp: ['COHERE', 'MAIN'], preset: 'Neon Skyline', play: true },
   { name: 'rackloose-space', closeUp: ['ECHO', 'SPACE'], preset: 'Undertow', play: true },
+  { name: 'rackloose-sonata', closeUp: ['SONATA'], preset: 'Moonlight Adagio', play: true },
+  { name: 'rackloose-sonata-upright', closeUp: ['SONATA'], preset: 'Felt Gymnopédie', play: true },
+  // The first SERENADE in the rack: Canon in D's first violins.
+  { name: 'rackloose-serenade', closeUp: ['SERENADE'], preset: 'Canon in D', play: true },
 
   // Phones.
   { name: 'rackloose-phone-front', phone: true, preset: 'High Dive', play: true, keys: true },
   { name: 'rackloose-phone-rear', phone: true, preset: 'High Dive', play: true, flip: true },
   { name: 'rackloose-phone-skitter', phone: true, preset: 'High Dive', play: true, scrollTo: 'SKITTER' },
+  { name: 'rackloose-phone-sonata', phone: true, preset: 'Moonlight Adagio', play: true, scrollTo: 'SONATA' },
+  { name: 'rackloose-phone-serenade', phone: true, preset: 'Canon in D', play: true, scrollTo: 'SERENADE' },
 
   // Hosts.
   { name: 'rackloose-mike-os', host: 'mike-os', preset: 'Trap Soul', play: true },
@@ -112,11 +127,19 @@ async function settle(page) {
 
 const deviceIn = (scope, name) => scope.locator(`article[aria-label^="${name} "]`).first();
 
-// Scrolls the rack so the named device sits near its top.
-async function scrollRackTo(page, scope, name) {
-  const rack = scope.locator('[class*=_rack_]').first();
-  const top = await deviceIn(scope, name).evaluate((article) => article.offsetTop);
-  await rack.evaluate((element, offset) => { element.scrollTop = offset - 12; }, top);
+// Where a device sits in the rack's scrolling list, which holds the devices: its top and height, the list's top at 0.
+const placeInRack = (scope, name) => deviceIn(scope, name).evaluate((article) => {
+  const rack = article.parentElement;
+  const top = article.getBoundingClientRect().top - rack.getBoundingClientRect().top + rack.scrollTop;
+  return { top, height: article.offsetHeight };
+});
+
+// Scrolls the rack so the named device's top sits `share` of the way down it, 12px in at the top.
+async function scrollRackTo(page, scope, name, share = 0) {
+  const { top } = await placeInRack(scope, name);
+  await scope.locator(RACK).first().evaluate((rack, [offset, part]) => {
+    rack.scrollTop = offset - Math.max(12, rack.clientHeight * part);
+  }, [top, share]);
   await wait(page, 500);
 }
 
@@ -138,6 +161,8 @@ async function prepareRack(page, scope, shot) {
   }
   if (shot.edit) await scope.getByRole('button', { name: shot.edit }).click();
   if (shot.scrollTo) await scrollRackTo(page, scope, shot.scrollTo);
+  // The seam: the named device's top halfway down the rack, the one above it filling the top half.
+  if (shot.seam) await scrollRackTo(page, scope, shot.seam, 0.5);
   if (shot.open) {
     await press(shot, scope.getByRole('button', { name: shot.open, exact: shot.open === 'Presets' }));
     await wait(page, 600);
@@ -148,7 +173,10 @@ async function prepareRack(page, scope, shot) {
 
 async function openStudio(page, shot) {
   await page.goto(STUDIO_URL, { waitUntil: 'networkidle' });
-  await page.addStyleTag({ content: HIDE_TOASTS });
+  await page.addStyleTag({ content: HIDE_TOASTS + HIDE_FOOTER });
+  // Turn down the analytics prompt so its bar stays out of the shot.
+  const decline = page.getByRole('button', { name: 'Decline', exact: true });
+  if (await decline.isVisible().catch(() => false)) await press(shot, decline);
   if (!shot.windowed) await press(shot, page.getByRole('button', { name: 'Expand Rackloose window' }));
   await prepareRack(page, page, shot);
 }
@@ -159,7 +187,7 @@ async function openMikeOs(page, shot) {
   await page.getByRole('button', { name: 'Decline', exact: true }).click();
   await page.getByRole('button', { name: 'Close', exact: true }).first().click();
   await page.getByRole('button', { name: 'Rackloose', exact: true }).dblclick();
-  await page.locator('[class*=_rack_] article').first().waitFor();
+  await page.locator(`${RACK} article`).first().waitFor();
   await prepareRack(page, page, { ...shot, keys: true });
 }
 
@@ -196,11 +224,8 @@ async function holdCable(page, { from, to, reach }) {
 
 // A 16:9 frame the rack's width, around the named devices.
 async function closeUpClip(page, names) {
-  const rack = page.locator('[class*=_rack_]').first();
-  const boxes = await Promise.all(names.map((name) => deviceIn(page, name).evaluate((article) => ({
-    top: article.offsetTop,
-    height: article.offsetHeight,
-  }))));
+  const rack = page.locator(RACK).first();
+  const boxes = await Promise.all(names.map((name) => placeInRack(page, name)));
   const top = Math.min(...boxes.map((box) => box.top));
   const bottom = Math.max(...boxes.map((box) => box.top + box.height));
   const rackBox = await rack.boundingBox();
@@ -257,12 +282,6 @@ async function capture(browser, shot, tmpDir) {
       await sharp(png).extract({ left: 0, top: 0, ...CLUB_OUT }).webp({ quality: 85 }).toFile(out);
     } else {
       execFileSync('cwebp', ['-q', '85', png, '-o', out], { stdio: 'pipe' });
-    }
-    if (shot.heroCopies) {
-      const { width: naturalWidth } = await sharp(png).metadata();
-      for (const width of HERO_COPY_WIDTHS.filter((copyWidth) => copyWidth < naturalWidth)) {
-        await sharp(png).resize(width).webp({ quality: 80 }).toFile(path.join(OUT_DIR, `${shot.name}-${width}w.webp`));
-      }
     }
     console.log(`captured ${shot.name}.webp`);
   } finally {
