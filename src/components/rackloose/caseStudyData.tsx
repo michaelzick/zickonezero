@@ -228,11 +228,11 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         id: 'screens-acoustic',
         title: 'Piano and Strings',
         navLabel: 'Acoustic',
-        copy: 'SONATA is a modeled grand or upright, with felt hammers, a soundboard, sympathetic strings, and three pedals. SERENADE is a modeled string orchestra, one player or up to sixteen a section, with ten techniques, connected bowing, and a stage you seat. Moonlight Adagio and Felt Gymnopédie play the piano, Canon in D and Bach’s Air in D play the strings, and Lift plays them together.',
+        copy: 'SONATA is a modeled grand or upright, with felt hammers, a soundboard, sympathetic strings, and three pedals that DICTATOR records on lanes of their own. SERENADE is a modeled string orchestra, one player or up to sixteen a section, with ten techniques, connected bowing, and a stage you seat. Moonlight Adagio and Felt Gymnopédie play the piano, Canon in D and Bach’s Air in D play the strings, and Lift plays them together.',
         images: [
           screen('rackloose-sonata-upright.webp', 'SONATA set to the upright, its walnut case and lid closed, playing Felt Gymnopédie'),
           SERENADE,
-          CONCERT,
+          screen('rackloose-sustain-lane.webp', 'DICTATOR’s piano roll for Moonlight Adagio, the triplets over the bass line, with the sustain pedal lane below lifting as the harmony changes'),
           screen('rackloose-strings-rear.webp', 'Rackloose rear panel playing Canon in D, with each DICTATOR clip’s pitch and gate cables running into a SERENADE section')
         ]
       },

@@ -91,6 +91,8 @@ const SHOTS = [
   { name: 'rackloose-strike', closeUp: ['STRIKE'], preset: 'Neon Skyline', play: true },
   { name: 'rackloose-forge', closeUp: ['FORGE'], preset: 'Bone Orchard', play: true },
   { name: 'rackloose-piano-roll', closeUp: ['DICTATOR'], preset: 'Bone Orchard', play: true, edit: 'Edit DICTATOR #1 notes' },
+  // Moonlight Adagio's clip with its sustain pedal lane showing under the notes.
+  { name: 'rackloose-sustain-lane', closeUp: ['DICTATOR'], preset: 'Moonlight Adagio', play: true, edit: 'Edit DICTATOR notes', lane: 'SUS' },
   { name: 'rackloose-talon', closeUp: ['TALON'], preset: 'Bone Orchard', play: true },
   { name: 'rackloose-brit', closeUp: ['BRIT'], preset: 'Neon Skyline', play: true },
   { name: 'rackloose-valve', closeUp: ['VALVE', 'MAIN'], preset: 'High Dive', play: true },
@@ -160,6 +162,7 @@ async function prepareRack(page, scope, shot) {
     await wait(page, 800);
   }
   if (shot.edit) await scope.getByRole('button', { name: shot.edit }).click();
+  if (shot.lane) await scope.getByRole('tab', { name: shot.lane, exact: true }).click();
   if (shot.scrollTo) await scrollRackTo(page, scope, shot.scrollTo);
   // The seam: the named device's top halfway down the rack, the one above it filling the top half.
   if (shot.seam) await scrollRackTo(page, scope, shot.seam, 0.5);
