@@ -43,7 +43,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     timeline: 'October 2026 to now, solo',
     image: HERO,
     imageBackground: '#111214',
-    links: [{ label: 'Web App', href: STUDIO_URL }]
+    links: [{ label: 'Web App', href: STUDIO_URL }, { label: 'Play SONATA piano', href: `${STUDIO_URL}instruments/sonata/#play` }]
   },
   what: [
     {
@@ -58,8 +58,8 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     },
     {
       title: 'The Solution',
-      description: 'Start with sound. The rack opens on a full patch, and 34 factory presets cover everything from Trap and House to Reggae, Synthwave, Industrial, a concert piano, and a string orchestra. Each one is a starting point you can pull apart. When you get curious, flip the rack and every cable is right there.',
-      image: screen('rackloose-presets.webp', 'Rackloose Presets panel with factory presets grouped by style above the rack')
+      description: 'Start with sound. The rack opens on a full patch, and 34 factory arrangements cover everything from Trap and House to Reggae, Synthwave, Industrial, a concert piano, and a string orchestra. Each one is a starting point you can pull apart. When you get curious, flip the rack and every cable is right there.',
+      image: screen('rackloose-presets.webp', 'Empty Rack at the top of Presets, followed by My Presets and factory arrangements grouped by style')
     },
     {
       title: 'My Roles',
@@ -273,7 +273,7 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
         id: 'screens-presets',
         title: 'Presets and Devices',
         navLabel: 'Presets',
-        copy: 'Thirty-four factory presets in eight styles and a Miscellaneous shelf, plus your own, saved in the browser or exported as files. Add device opens the full catalog of sequencers, instruments, drum machines, and effects.',
+        copy: 'Choose Empty Rack to start with just the MAIN output. Your saved presets come next, followed by 34 factory arrangements grouped by style. You can export any rack to a file. Add device opens the full catalog of sequencers, instruments, drum machines, and effects.',
         images: [
           screen('rackloose-presets.webp', 'Rackloose Presets panel'),
           screen('rackloose-add-device.webp', 'Rackloose Add device catalog')
