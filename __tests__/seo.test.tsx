@@ -54,7 +54,7 @@ describe('Seo', () => {
   it('exposes an absolute og:image URL by default', () => {
     render(<Seo path='/' />);
     const content = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    expect(content).toMatch(new RegExp(`^${ORIGIN}/img/`));
+    expect(content?.startsWith(`${ORIGIN}/img/`)).toBe(true);
   });
 
   it('resolves a relative ogImage prop to an absolute URL', () => {
