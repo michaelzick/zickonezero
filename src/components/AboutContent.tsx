@@ -80,6 +80,11 @@ const ctaGlint = keyframes`
 // a CSS background is otherwise found only after the styles apply.
 const ABOUT_HERO_IMAGE = '/img/illustrated-mt-hood-selfie.webp';
 
+// Keep the opening animation’s horizontal movement inside the page.
+const AboutWrapper = styled(Wrapper)`
+  overflow-x: clip;
+`;
+
 const AboutHero = styled.section`
   position: relative;
   min-height: calc(100svh - 5em);
@@ -544,7 +549,7 @@ const AboutContent = () => {
         <link key='about-hero-image' rel='preload' as='image' href={ABOUT_HERO_IMAGE} fetchPriority='high' />
       </Head>
       <TopNavContent />
-      <Wrapper
+      <AboutWrapper
         isMobileMenuShown={isMobileMenuShown}
         onClick={() => dispatch(showMobileMenu(false))}
       >
@@ -627,7 +632,7 @@ const AboutContent = () => {
             </AboutModal>
           </DemoStokeMiniCardModalOverlay>
         </div>
-      </Wrapper>
+      </AboutWrapper>
       <FooterContent />
     </>
   );
