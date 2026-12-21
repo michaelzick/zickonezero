@@ -87,7 +87,6 @@ const Seo = ({
 
       {jsonLdItems.map((item, index) => (
         <script
-          // eslint-disable-next-line react/no-danger
           key={`jsonld-${index}`}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(item) }}

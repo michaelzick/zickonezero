@@ -98,6 +98,7 @@ export const AppThemeProvider = ({ children }: ThemeProviderProps) => {
     // browser snapshots the finished page rather than a half-rendered one.
     document.startViewTransition(() => {
       document.documentElement.setAttribute('data-theme', next);
+      // eslint-disable-next-line @eslint-react/dom-no-flush-sync -- View Transitions snapshot the DOM synchronously.
       flushSync(() => setPreference(next));
     });
   }, [preference, setPreference]);
