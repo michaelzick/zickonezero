@@ -5,7 +5,7 @@
  * and 1920px copies, into public/img/projects/riptyde/.
  *
  * The phones wear the site's phone bezel (ShowcaseImage's portrait frame in
- * styles/projectShowcases.js) with the app's hard ink offset shadow, and the
+ * styles/projectShowcases.ts) with the app's hard ink offset shadow, and the
  * backdrop borrows the app's palette and halftone and stripe patterns from
  * SurfStyle.swift in the sibling riptyde repo. The three screens it shows
  * appear nowhere else on the UX Case Study tab, so keep that true when

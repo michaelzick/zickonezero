@@ -46,12 +46,12 @@ export const Container = styled.div`
   }
 `;
 
-export const WhiteTransitionAnchor = styled.a`
+export const WhiteTransitionAnchor = styled.a<{ $large?: boolean }>`
   color: ${THEME.colors.white};
   text-decoration-color: var(--city-accent);
   text-underline-offset: 0.18em;
   transition: color 0.25s ease, text-shadow 0.25s ease;
-  ${props => props.large && 'font-size: 1.3em;'}
+  ${props => props.$large && 'font-size: 1.3em;'}
 
   &:hover {
     color: var(--city-accent);
@@ -101,32 +101,37 @@ export const PitchDeckLink = styled(WhiteTransitionAnchor)`
 
 // Every page's content sits in this one wrapper, between the nav and the
 // footer, so it is the page's main landmark.
-export const Wrapper = styled.main`
+export const Wrapper = styled.main<{
+  $isMobileMenuShown?: boolean;
+  $isAtPage?: boolean;
+  $isHomePage?: boolean;
+  $isProjectPage?: boolean;
+}>`
   ${props => {
-    if (props.isAtPage && props.$isProjectPage) return 'padding-top: 7em;';
+    if (props.$isAtPage && props.$isProjectPage) return 'padding-top: 7em;';
     // The homepage hero runs full-bleed under the transparent nav.
-    if (props.isHomePage) return 'padding-top: 0;';
+    if (props.$isHomePage) return 'padding-top: 0;';
     return 'padding-top: 5em;';
   }}
   min-height: 84%;
-  ${props => props.isMobileMenuShown && 'filter: blur(2px); z-index: 300;'}
-  ${props => props.isHomePage && `
+  ${props => props.$isMobileMenuShown && 'filter: blur(2px); z-index: 300;'}
+  ${props => props.$isHomePage && `
     position: relative;
   `}
 
   @media (max-width: ${THEME.breakpoints.largeTablet}) {
     ${props => {
-      if (props.isAtPage && props.$isProjectPage) return 'padding-top: 6em;';
-      if (props.isHomePage) return 'padding-top: 0;';
+      if (props.$isAtPage && props.$isProjectPage) return 'padding-top: 6em;';
+      if (props.$isHomePage) return 'padding-top: 0;';
       return 'padding-top: 5.2em;';
     }}
   }
 
   @media (max-width: ${THEME.breakpoints.phone}) {
     ${props => {
-      if (props.isHomePage) return 'padding-top: 0;';
-      if (props.isAtPage && props.$isProjectPage) return 'padding-top: 7em;';
-      if (props.isAtPage) return 'padding-top: 13.5em;';
+      if (props.$isHomePage) return 'padding-top: 0;';
+      if (props.$isAtPage && props.$isProjectPage) return 'padding-top: 7em;';
+      if (props.$isAtPage) return 'padding-top: 13.5em;';
       return 'padding-top: 8.7em;';
     }}
   }
@@ -331,7 +336,7 @@ export const FooterBottom = styled.div`
 export const DemoStokeTldrSection = styled.div`
 `;
 
-export const DemoStokeTldrRow = styled.div`
+export const DemoStokeTldrRow = styled.div<{ $reverse?: boolean }>`
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(1em, 3vw, 2.35em);
@@ -473,7 +478,7 @@ export const DemoStokeAccordion = styled.div`
 
 /* Accordion items are notched glass plates; the edge lights up in the
    accent when open or hovered. */
-export const DemoStokeAccordionItem = styled.div`
+export const DemoStokeAccordionItem = styled.div<{ $isOpen: boolean }>`
   --item-notch: 10px;
   --item-edge: ${props => props.$isOpen ? 'var(--city-accent)' : 'var(--glass-border)'};
   border: 1px solid var(--item-edge);
@@ -517,7 +522,7 @@ export const DemoStokeAccordionTitle = styled.span`
   text-transform: uppercase;
 `;
 
-export const DemoStokeAccordionChevron = styled.span`
+export const DemoStokeAccordionChevron = styled.span<{ $isOpen: boolean }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -545,7 +550,7 @@ export const DemoStokeAccordionChevron = styled.span`
   }
 `;
 
-export const DemoStokeAccordionContent = styled.div`
+export const DemoStokeAccordionContent = styled.div<{ $isOpen: boolean }>`
   overflow: hidden;
   max-height: ${props => props.$isOpen ? '420px' : '0px'};
   opacity: ${props => props.$isOpen ? 1 : 0};
@@ -885,7 +890,7 @@ export const DemoStokeMiniCardModalCopy = styled.div`
  * accent and white text; the case-study tab tests read those declarations
  * from the [data-active='true'] rules, so keep them explicit.
  */
-export const HudTabButton = styled.button.attrs(({ $isActive }) => ({
+export const HudTabButton = styled.button.attrs<{ $isActive: boolean; 'data-active'?: string }>(({ $isActive }) => ({
   'data-active': $isActive ? 'true' : 'false',
 }))`
   all: unset;
@@ -1000,7 +1005,7 @@ const sidebarTabButtonStyles = css`
 `;
 
 /* The rails' glass plate and the reading-progress line along their foot. */
-const railPlate = (notch) => css`
+const railPlate = (notch: string) => css`
   &::before {
     content: '';
     position: absolute;
@@ -1089,7 +1094,7 @@ export const SectionTabsTrack = styled.div`
   }
 `;
 
-export const SectionTabsWrapper = styled.div`
+export const SectionTabsWrapper = styled.div<{ $isVisible: boolean }>`
   position: fixed;
   top: var(--sidebar-tabs-top, calc(5em + 4.4em));
   left: 50%;
@@ -1145,7 +1150,7 @@ export const SectionTabButton = styled(HudTabButton)`
   }
 `;
 
-export const SectionTabsMobileWrapper = styled.div`
+export const SectionTabsMobileWrapper = styled.div<{ $isFixed?: boolean }>`
   display: none;
 
   @media (max-width: ${THEME.breakpoints.largeTablet}) {

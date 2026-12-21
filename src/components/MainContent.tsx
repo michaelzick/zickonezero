@@ -262,7 +262,7 @@ const MainContent = ({ worksDataReversed: worksDataReversedProp }: MainContentPr
         parkRef={footerRef}
       />
 
-      <Wrapper isHomePage isMobileMenuShown={isMobileMenuShown}
+      <Wrapper $isHomePage $isMobileMenuShown={isMobileMenuShown}
         onClick={() => dispatch(showMobileMenu(false))}>
         <HeroScene onSeeFlagshipProducts={handleSeeFlagshipProducts} />
 

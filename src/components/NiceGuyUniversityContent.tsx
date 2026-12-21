@@ -138,7 +138,7 @@ const NiceGuyUniversityContent = () => {
     <>
       <TopNavContent />
       <Wrapper
-        isMobileMenuShown={isMobileMenuShown}
+        $isMobileMenuShown={isMobileMenuShown}
         onClick={() => dispatch(showMobileMenu(false))}
       >
         <DemoStokeTabs

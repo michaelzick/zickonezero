@@ -116,7 +116,7 @@ const DemoStokeContent = () => {
   return (
     <>
       <TopNavContent />
-      <Wrapper isMobileMenuShown={isMobileMenuShown}
+      <Wrapper $isMobileMenuShown={isMobileMenuShown}
         onClick={() => dispatch(showMobileMenu(false))}>
         <DemoStokeTabs
           ref={handleTopTabsRef}

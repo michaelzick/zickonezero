@@ -10,8 +10,7 @@ import { THEME } from './theme';
  * @property. Registered properties live in globals.scss.
  *
  * Theme and accent selectors start with html (html[data-theme='light'] &),
- * never :root: styled-components 5 glues a selector that opens with a
- * pseudo-class onto the component's own class, so it never matches.
+ * keeping theme selection on the document and the component class on the target.
  *
  * Every layer is decorative, fixed, and pointer-transparent. Motion is limited
  * to transform and opacity so it stays on the compositor.
