@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import TrackedLink from '../TrackedLink';
 import { type CaseStudyData, type CaseStudyImage } from '../caseStudy/types';
 
@@ -173,14 +174,14 @@ export const RACKLOOSE_CASE_STUDY: CaseStudyData = {
     }
   ],
   outcome: [
-    <>
+    <Fragment key="studio">
       Live at{' '}
       <TrackedLink href={STUDIO_URL} label='www.rackloose.com' location='rackloose_case_study_outcome' section='Rackloose Product Story' target='_blank'>
         www.rackloose.com
       </TrackedLink>
       {' '}as a standalone studio.
-    </>,
-    <>Running inside {mikeOsLink('rackloose_case_study_outcome', 'Rackloose Product Story')}, where it opens like any other desktop app.</>,
+    </Fragment>,
+    <Fragment key="mike-os">Running inside {mikeOsLink('rackloose_case_study_outcome', 'Rackloose Product Story')}, where it opens like any other desktop app.</Fragment>,
     'Booked for a regular gig in a basement bar somewhere on this site. You’ll have to find it.',
     'Plays a modeled grand piano and a full string orchestra live in a browser tab.',
     'Measured on rackloose.com, from first preset to exported WAV.',
