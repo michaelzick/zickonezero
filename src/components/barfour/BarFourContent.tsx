@@ -89,8 +89,8 @@ const BarFourContent = () => {
     <>
       <TopNavContent />
       <Wrapper
-        isMobileMenuShown={isMobileMenuShown}
-        isAtPage
+        $isMobileMenuShown={isMobileMenuShown}
+        $isAtPage
         $isProjectPage
         onClick={() => dispatch(showMobileMenu(false))}
       >

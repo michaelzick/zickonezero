@@ -112,7 +112,7 @@ const ContactContent = () => {
   return (
     <>
       <TopNavContent />
-      <Wrapper isMobileMenuShown={isMobileMenuShown} isAtPage $isProjectPage
+      <Wrapper $isMobileMenuShown={isMobileMenuShown} $isAtPage $isProjectPage
         onClick={() => dispatch(showMobileMenu(false))}>
         <PageShell>
           <PageInner>

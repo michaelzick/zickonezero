@@ -129,7 +129,7 @@ const CaseStudyPage = ({ study }: CaseStudyPageProps) => {
     <>
       <TopNavContent />
       <Wrapper
-        isMobileMenuShown={isMobileMenuShown}
+        $isMobileMenuShown={isMobileMenuShown}
         onClick={() => dispatch(showMobileMenu(false))}
       >
         <DemoStokeTabs

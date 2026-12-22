@@ -328,7 +328,7 @@ const toggleTrack = css`
 
 type TimeToggleProps = { $isNight: boolean };
 
-export const TimeToggleButton = styled(HudIconButton)`
+export const TimeToggleButton = styled(HudIconButton)<TimeToggleProps>`
   .track {
     ${toggleTrack}
     justify-content: space-between;

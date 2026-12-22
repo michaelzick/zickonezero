@@ -402,7 +402,7 @@ export const ShowcaseSectionCard = styled(DemoStokeMethodCard)`
   ${storyPanel}
 `;
 
-export const ShowcaseImageButton = styled.button`
+export const ShowcaseImageButton = styled.button<{ $portrait?: boolean }>`
   position: relative;
   display: block;
   width: 100%;
@@ -427,7 +427,7 @@ export const ShowcaseImageButton = styled.button`
   }
 `;
 
-export const ShowcaseImage = styled(DemoStokeTldrImage)`
+export const ShowcaseImage = styled(DemoStokeTldrImage)<{ $portrait?: boolean; $position?: string }>`
   ${(props) => props.$position && `object-position: ${props.$position};`}
   width: 100%;
   max-width: 100%;

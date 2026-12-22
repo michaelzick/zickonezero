@@ -349,7 +349,7 @@ export const NavMenuTrigger = styled.button`
 
 type ChevronProps = { $isOpen: boolean };
 
-export const NavChevron = styled.span`
+export const NavChevron = styled.span<ChevronProps>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -372,7 +372,7 @@ export const NavChevron = styled.span`
 type OpenProps = { $isOpen: boolean };
 
 /** Glass dropdown with an accent bar and a corner bracket. */
-export const NavDropdown = styled.ul`
+export const NavDropdown = styled.ul<OpenProps>`
   position: absolute;
   top: calc(100% + 0.5em);
   right: 0;
@@ -562,7 +562,7 @@ type MapProps = { $isAnimating: boolean };
  * 300ms unmount delay in AnimatedMobileMenu, and it never disables pointer
  * events (tests click into the menu in its exit state).
  */
-export const CityMapMenu = styled.ul`
+export const CityMapMenu = styled.ul<MapProps>`
   position: absolute;
   top: 0;
   left: 0;
@@ -669,7 +669,7 @@ export const NavAccordionButton = styled.button`
   }
 `;
 
-export const NavAccordionList = styled.ul`
+export const NavAccordionList = styled.ul<OpenProps>`
   display: ${(props: OpenProps) => (props.$isOpen ? 'grid' : 'none')};
   gap: 0.1em;
   margin: 0 0 0.6em;

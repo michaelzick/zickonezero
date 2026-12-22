@@ -33,7 +33,7 @@ const visuallyHidden = css`
 `;
 
 /** A district: a glass city block tinted by its tone. */
-export const DistrictSection = styled.section`
+export const DistrictSection = styled.section<ToneProps>`
   --district: ${toneColor};
   position: relative;
   margin: 0 clamp(0.75em, 3vw, 2.5em) clamp(2.5em, 6vw, 4.5em);
@@ -214,7 +214,7 @@ const glitchSlices = keyframes`
 `;
 
 /** The district's card grid; a labelled scroll-snap carousel on phones. */
-export const GigGrid = styled.div`
+export const GigGrid = styled.div<{ $carousel?: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -329,7 +329,7 @@ export const GigCarouselControls = styled.div`
 `;
 
 /** A gig: a notched glass card with a scanlined thumbnail. */
-export const GigCard = styled.div`
+export const GigCard = styled.div<ToneProps>`
   --gig-tone: ${toneColor};
   --gig-glow: ${toneGlow};
   --tx: 0;

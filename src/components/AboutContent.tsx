@@ -550,7 +550,7 @@ const AboutContent = () => {
       </Head>
       <TopNavContent />
       <AboutWrapper
-        isMobileMenuShown={isMobileMenuShown}
+        $isMobileMenuShown={isMobileMenuShown}
         onClick={() => dispatch(showMobileMenu(false))}
       >
         {/* The hero opens the page, so it boots up from the first paint
